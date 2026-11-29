@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Mwitu | Affordable Safaricom Bundles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #244B3A;
+  --bg: #F5F3EC;
+  --white: #FFFFFF;
+  --sage: #A7B5A5;
+  --selected: #E5EAE0;
+  --text: #303A32;
+  --muted: #777E75;
+  --border: #E1E2DA;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+}
+
+header {
+  background: var(--green);
+  color: white;
+  padding: 25px 18px 28px;
+}
+
+.header-inner, main, footer {
+  max-width: 760px;
+  margin: auto;
+}
+
+.brand {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.network {
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 7px;
+  opacity: .8;
+}
+
+header h1 {
+  font-size: 24px;
+  margin: 25px 0 7px;
+}
+
+header p {
+  margin: 0;
+  font-size: 13px;
+  color: #D8E1D9;
+}
+
+main { padding: 22px 15px 35px; }
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 15px;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: #ECEBE4;
+  color: var(--text);
+  padding: 10px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tab.active {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 16px 0;
+}
+
+.packages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.package {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 12px;
+  text-align: left;
+  color: var(--text);
+  min-width: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.package.selected {
+  background: var(--selected);
+  border: 2px solid var(--green);
+  padding: 14px 11px;
+}
+
+.package-name {
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 34px;
+}
+
+.price {
+  color: var(--green);
+  font-size: 19px;
+  font-weight: 800;
+  margin: 8px 0;
+}
+
+.validity {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  min-height: 32px;
+}
+
+.select-label {
+  display: block;
+  margin-top: 12px;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.package.selected .select-label { color: var(--green); }
+
+.checkout {
+  margin-top: 27px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 19px 16px;
+}
+
+.checkout h2 {
+  font-size: 18px;
+  margin: 0 0 20px;
+}
+
+.small-label {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 9px;
+}
+
+.summary {
+  background: var(--bg);
+  border-radius: 9px;
+  padding: 13px;
+  margin-bottom: 20px;
+}
+
+.summary-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.summary-validity {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 15px 0 8px;
+}
+
+input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 13px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  background: white;
+}
+
+input:focus { border-color: var(--green); }
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  margin-top: 21px;
+  padding-top: 17px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.total strong {
+  color: var(--green);
+  font-size: 20px;
+}
+
+.pay-button {
+  width: 100%;
+  margin-top: 19px;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 15px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  margin: 12px 0 0;
+}
+
+footer {
+  background: var(--green);
+  color: white;
+  padding: 23px 18px;
+  text-align: center;
+}
+
+footer strong {
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+footer p {
+  color: #D8E1D9;
+  font-size: 11px;
+  margin-bottom: 0;
+}
+
+@media (min-width: 600px) {
+  main { padding-top: 30px; }
+  .packages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  header { padding: 30px 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">DATA MWITU</div>
+    <div class="network">SAFARICOM</div>
+    <h1>Data bundles made affordable.</h1>
+    <p>Fast. Affordable. Reliable data for comrades.</p>
+  </div>
+</header>
+
+<main>
+  <div class="tabs" id="tabs"></div>
+
+  <div class="section-title">Available packages</div>
+  <div class="packages" id="packages"></div>
+
+  <section class="checkout">
+    <h2>Complete your order</h2>
+
+    <div class="small-label">SELECTED PACKAGE</div>
+    <div class="summary">
+      <div class="summary-top">
+        <span id="selectedName">Select a package</span>
+        <span id="selectedPrice">KSh 0</span>
+      </div>
+      <div class="summary-validity" id="selectedValidity">
+        Choose a package above
+      </div>
+    </div>
+
+    <label for="recipient">Safaricom number receiving the bundle</label>
+    <input id="recipient" type="tel" inputmode="numeric"
+      placeholder="07XX XXX XXX" maxlength="10">
+
+    <label for="payer">M-Pesa payment number</label>
+    <input id="payer" type="tel" inputmode="numeric"
+      placeholder="07XX XXX XXX" maxlength="10">
+
+    <div class="total">
+      <span>Total to pay</span>
+      <strong id="total">KSh 0</strong>
+    </div>
+
+    <button class="pay-button" onclick="paymentNotice()">
+      PAY WITH M-PESA
+    </button>
+
+    <p class="note">Bundle credited after payment confirmation.</p>
+  </section>
+</main>
+
+<footer>
+  <strong>DATA MWITU</strong>
+  <p>Fast. Affordable. Reliable data for comrades.</p>
+</footer>
+
+<script>
+const categories = [
+  "Buy Once Offers",
+  "Buy Multiple Times",
+  "Minutes Multiple Purchases",
+  "SMS Purchase"
+];
+
+const offers = [
+  {c:0,n:"1 GB",v:"Valid till midnight",p:45},
+  {c:0,n:"500 MB",v:"Valid 24 hours",p:30},
+  {c:0,n:"750 MB",v:"Valid 7 days",p:48},
+  {c:0,n:"1 GB + 150 SMS + Free WhatsApp",v:"Valid 24 hours",p:52},
+  {c:0,n:"1 GB",v:"Valid 1 hour · 12 AM midnight to 9 PM (Majoni)",p:18},
+  {c:0,n:"1.5 GB",v:"Valid 24 hours",p:75},
+  {c:0,n:"2.5 GB",v:"Valid 30 days",p:199},
+  {c:0,n:"7 GB",v:"Valid 30 days",p:399},
+  {c:0,n:"21 GB",v:"Valid 30 days",p:799},
+
+  {c:1,n:"2 GB",v:"Valid 24 hours",p:85},
+  {c:1,n:"750 MB + 50 SMS",v:"Valid 24 hours",p:50},
+  {c:1,n:"500 MB + 50 SMS",v:"Valid 24 hours",p:22},
+  {c:1,n:"1 GB",v:"Valid 1 hour · 11 PM to 4 PM",p:20},
+
+  {c:2,n:"45 MIN FLEX",v:"Valid 3 hours",p:23},
+  {c:2,n:"60 MINUTES",v:"Valid till midnight",p:48},
+  {c:2,n:"300 MIN",v:"Valid 7 days",p:175},
+  {c:2,n:"1300 MIN",v:"Valid 30 days",p:799},
+
+  {c:3,n:"100 SMS",v:"Valid 7 days",p:20},
+  {c:3,n:"1000 SMS",v:"Valid 7 days",p:28},
+  {c:3,n:"1500 SMS",v:"Valid 30 days",p:75}
+];
+
+let activeCategory = 0;
+let selected = null;
+
+const tabs = document.getElementById("tabs");
+const packages = document.getElementById("packages");
+
+function renderTabs() {
+  tabs.innerHTML = "";
+  categories.forEach((name,index) => {
+    const button = document.createElement("button");
+    button.className = "tab" + (index === activeCategory ? " active" : "");
+    button.textContent = name;
+    button.onclick = () => {
+      activeCategory = index;
+      renderTabs();
+      renderPackages();
+    };
+    tabs.appendChild(button);
+  });
+}
+
+function renderPackages() {
+  packages.innerHTML = "";
+
+  offers.forEach((offer,index) => {
+    if (offer.c !== activeCategory) return;
+
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "package" + (selected === index ? " selected" : "");
+
+    const name = document.createElement("div");
+    name.className = "package-name";
+    name.textContent = offer.n;
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = "KSh " + offer.p.toLocaleString("en-KE");
+
+    const validity = document.createElement("div");
+    validity.className = "validity";
+    validity.textContent = offer.v;
+
+    const select = document.createElement("span");
+    select.className = "select-label";
+    select.textContent = selected === index ? "SELECTED" : "SELECT PACKAGE";
+
+    card.append(name,price,validity,select);
+    card.onclick = () => selectPackage(index);
+    packages.appendChild(card);
+  });
+}
+
+function selectPackage(index) {
+  selected = index;
+  const offer = offers[index];
+
+  document.getElementById("selectedName").textContent = offer.n;
+  document.getElementById("selectedPrice").textContent = "KSh " + offer.p.toLocaleString("en-KE");
+  document.getElementById("selectedValidity").textContent = offer.v;
+  document.getElementById("total").textContent = "KSh " + offer.p.toLocaleString("en-KE");
+
+  renderPackages();
+}
+
+function paymentNotice() {
+  if (selected === null) {
+    alert("Please select a package first.");
+    return;
+  }
+
+  const recipient = document.getElementById("recipient").value.trim();
+  const payer = document.getElementById("payer").value.trim();
+  const phonePattern = /^(07|01)\d{8}$/;
+
+  if (!phonePattern.test(recipient)) {
+    alert("Enter a valid 10-digit Safaricom recipient number.");
+    return;
+  }
+
+  if (!phonePattern.test(payer)) {
+    alert("Enter a valid 10-digit M-Pesa payment number.");
+    return;
+  }
+
+  alert("M-Pesa payments are not connected yet. Your details have not been submitted and no payment has been made.");
+}
+
+renderTabs();
+renderPackages();
+</script>
+
+</body>
+</html>
